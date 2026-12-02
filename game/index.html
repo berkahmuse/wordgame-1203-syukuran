@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberchain — forge words, chain the ember</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="brand"><span class="flame" aria-hidden="true"></span><div><h1>EMBERCHAIN</h1><p>forge words &middot; chain the ember</p></div></div>
+    <div class="hud">
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>STREAK</label><strong id="streak">×1.0</strong></div>
+      <div class="stat"><label>WORDS</label><strong id="wordCount">0</strong></div>
+      <div class="stat time"><label>TIME</label><strong id="clock">90</strong></div>
+    </div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <section id="playArea">
+    <div id="chainRow" aria-live="polite"></div>
+    <div id="wordSlot" aria-live="polite"><span id="typed"></span><span id="caret"></span></div>
+    <div id="message" aria-live="polite">Forge any word of 3+ letters from the rack.</div>
+    <div id="rack" role="group" aria-label="Letter rack"></div>
+    <div class="controls">
+      <button id="forgeBtn" class="primary">⚒ FORGE <kbd>Enter</kbd></button>
+      <button id="clearBtn">Clear <kbd>Esc</kbd></button>
+      <button id="shuffleBtn">Shuffle <kbd>Space</kbd></button>
+      <button id="hintBtn">Hint −40</button>
+      <button id="soundBtn" aria-label="Toggle sound">🔊</button>
+    </div>
+    <div id="found"></div>
+  </section>
+
+  <aside id="howto">
+    <h2>HOW TO PLAY</h2>
+    <ol>
+      <li><b>Forge</b> a word (3–8 letters) from the 8 rack tiles. Click tiles or type.</li>
+      <li><b>The twist:</b> your word's <em>last letter</em> becomes the ember — the next word <em>must start</em> with it. Chain: <b>FLAME → EMBER → RUST → …</b></li>
+      <li>Used tiles are replaced, and the ember letter is always dealt back in.</li>
+      <li>Longer words pay far more. Clean chains raise your streak multiplier to ×3.</li>
+      <li>6+ letters: <b>+3s</b> &middot; 7+ letters: <b>+5s</b>. You have 90 seconds.</li>
+    </ol>
+    <div class="seedRow"><span id="seedLabel"></span><button id="dailyBtn">Daily forge</button><button id="newBtn">New forge</button></div>
+    <p class="keys">Keys: type letters &middot; <kbd>⌫</kbd> undo &middot; <kbd>Enter</kbd> forge &middot; <kbd>Space</kbd> shuffle</p>
+  </aside>
+
+  <div id="overlay">
+    <div class="card">
+      <h2 id="overlayTitle">EMBERCHAIN</h2>
+      <p id="overlayText">Every word you forge hands its last letter to the next. Keep the chain alive for 90 seconds — long words stoke the streak and buy back time.</p>
+      <div id="overlayStats"></div>
+      <button id="startBtn" class="primary big">⚒ START FORGING</button>
+      <p class="fine">Mouse + keyboard &middot; works offline &middot; same daily seed for everyone</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

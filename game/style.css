@@ -1,0 +1,65 @@
+/* style.css — Emberchain forge look: charcoal, amber tiles, big readable type. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#17110d;--panel:#241a12;--panel2:#2e2015;--ink:#f7ead7;--muted:#c9a87c;--amber:#ffb02e;--ember:#ff6a1a;--good:#7ee081;--bad:#ff7a6b;--line:#4a3421}
+body{background:radial-gradient(1100px 600px at 50% -10%,#4a2410,var(--bg) 65%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+#app{max-width:1180px;margin:0 auto;padding:18px 22px 26px;display:grid;grid-template-columns:1fr 320px;grid-template-areas:"head head" "bar bar" "play how";gap:14px 22px;position:relative}
+header{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;gap:14px;align-items:center}
+.flame{width:44px;height:44px;border-radius:50% 50% 50% 8px;transform:rotate(45deg);background:radial-gradient(circle at 35% 35%,#ffe9a8,var(--amber) 45%,var(--ember) 75%,#a82e00);box-shadow:0 0 26px #ff7a1a88}
+h1{font-size:42px;letter-spacing:4px;line-height:1}
+.brand p{color:var(--muted);letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-top:4px}
+.hud{display:flex;gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 16px;text-align:center;min-width:92px}
+.stat label{display:block;font-size:11px;letter-spacing:2px;color:var(--muted)}
+.stat strong{font-size:30px;color:var(--amber)}
+.stat.time strong{color:var(--ink)}
+.stat.time.low strong{color:var(--bad)}
+#timebar{grid-area:bar;height:10px;background:#120c08;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#timefill{height:100%;width:100%;background:linear-gradient(90deg,var(--ember),var(--amber));transition:width .2s linear}
+#playArea{grid-area:play;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px 22px;min-height:430px}
+#chainRow{min-height:34px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:17px}
+.chainWord{background:#17110d;border:1px solid var(--line);border-radius:8px;padding:4px 10px;letter-spacing:2px}
+.chainWord b{color:var(--amber)}
+.chainArrow{color:var(--ember);font-weight:bold}
+#wordSlot{height:86px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:bold;letter-spacing:10px;text-transform:uppercase}
+#wordSlot .emberFirst{color:var(--amber)}
+#caret{width:4px;height:52px;background:var(--amber);margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#message{text-align:center;font-size:19px;color:var(--muted);min-height:28px}
+#message.good{color:var(--good)}#message.bad{color:var(--bad)}
+#rack{display:flex;gap:10px;justify-content:center;margin:16px 0 18px;flex-wrap:wrap}
+.tile{width:74px;height:84px;border:none;border-radius:12px;cursor:pointer;font-family:inherit;font-size:40px;font-weight:bold;color:#2a1602;background:linear-gradient(180deg,#ffd98a,var(--amber) 55%,#e07f12);box-shadow:0 5px 0 #8a4d05,0 8px 16px #0009;transition:transform .08s,opacity .15s;position:relative}
+.tile:hover{transform:translateY(-4px)}
+.tile small{position:absolute;right:7px;bottom:5px;font-size:13px;color:#7a4403}
+.tile.used{opacity:.18;transform:translateY(6px);pointer-events:none}
+.tile.emberTile{outline:3px solid var(--ember);outline-offset:2px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{font-family:inherit;font-size:17px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:#17110d;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--amber)}
+button.primary{background:linear-gradient(180deg,#ff8a2a,#e85d04);color:#fff7ea;border:none;font-weight:bold;letter-spacing:1px;box-shadow:0 4px 0 #8a3400}
+button.big{font-size:23px;padding:16px 34px}
+kbd{background:#0006;border:1px solid #fff3;border-radius:4px;padding:0 6px;font-size:13px}
+#found{margin-top:16px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+#found span{background:#17110d;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:15px;letter-spacing:1px}
+#found span b{color:var(--amber)}
+#howto{grid-area:how;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+#howto h2{letter-spacing:3px;font-size:20px;color:var(--amber);margin-bottom:12px}
+#howto ol{margin-left:20px;display:grid;gap:11px;font-size:16.5px;line-height:1.42}
+#howto em{color:var(--amber);font-style:normal;font-weight:bold}
+.seedRow{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seedRow span{color:var(--muted);font-size:14px;width:100%}
+.seedRow button{font-size:14px;padding:7px 12px}
+.keys{margin-top:12px;color:var(--muted);font-size:14px}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-right:342px;background:#120c0866;border-radius:18px;z-index:5}
+#overlay.hidden{display:none}
+.card{margin-left:22px;text-align:center;background:linear-gradient(180deg,#33200f,#21150b);border:2px solid var(--amber);border-radius:20px;padding:34px 44px;max-width:640px;box-shadow:0 24px 60px #000c}
+.card h2{font-size:46px;letter-spacing:4px;color:var(--amber)}
+.card p{font-size:19px;line-height:1.5;margin:14px 0 20px}
+.card .fine{font-size:14px;color:var(--muted);margin:14px 0 0}
+#overlayStats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+#overlayStats:empty{display:none}
+#overlayStats div{background:#17110d;border:1px solid var(--line);border-radius:12px;padding:10px 18px}
+#overlayStats label{display:block;font-size:11px;letter-spacing:2px;color:var(--muted)}
+#overlayStats strong{font-size:28px;color:var(--amber)}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:900px){#app{grid-template-columns:1fr;grid-template-areas:"head" "bar" "play" "how"}h1{font-size:30px}.tile{width:58px;height:68px;font-size:32px}}
